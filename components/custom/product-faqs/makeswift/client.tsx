@@ -16,23 +16,23 @@ import { ProductFaqs, ProductFaqsSkeleton } from '../index';
 
 export type ContextProps = ComponentPropsWithoutRef<typeof ProductFaqs>;
 
-// TODO: Initialize `ProductFaqsContext` with `createContext`
-//  - This creates a React context object that will accept the same values as the props of `ProductFaqs`
-//  - Type the context as `ContextProps | null` and initialize it with `null`, so a missing provider can be detected
+const ProductFaqsContext = createContext<ContextProps | null>(null);
 
-// TODO: Update this component to render `ProductFaqsContext.Provider`
-//  - This is a typical pattern to supply a context provider that components can use to wrap their content and set context values
-//  - Use `value` and `children` from the callback params as the `value` prop of `Provider` and the child rendered content
 export const ProductFaqsContextProvider = (
   { value, children }: PropsWithChildren<{ value: ContextProps }>
 ) => (
-  <></>
+  <ProductFaqsContext.Provider value={value}>{children}</ProductFaqsContext.Provider>
 );
 
 interface ProductFaqsProps {
 
 }
 
+/**
+ * This client component is registered with the Makeswift editor.
+ * It doesn't include UI of its own, but instead is responsible for combining server-side context values
+ * with the Makeswift-controlled props to render `ProductFaqs`.
+ */
 export const MakeswiftProductFaqs = forwardRef(
   (
     {
@@ -40,22 +40,35 @@ export const MakeswiftProductFaqs = forwardRef(
     }: ProductFaqsProps,
     ref: Ref<HTMLDivElement>,
   ) => {
-    // TODO: Use `useContext` and `ProductFaqsContext` to access the context values
-    //  - This will fetch whatever values have been set by wrapping components using `ProductFaqsContextProvider`
-    //  - If the context value is `null`, log an error with `console.error` and return a fallback `<p>` message that still receives the `ref`
-    //  - Destructure `productId`, `heading`, `limit`, and `faqsCollection` from the context values
-    //  - Use the common pattern to alias `faqsCollection` as `streamableFaqsCollection`
+    const passedProps = useContext(ProductFaqsContext);
 
-    // TODO: Implement the main JSX
-    //  - Repeat the `<Stream>` pattern with the appropriate fallback and callback
-    //    - This works the same way as in `ProductFaqs`. 
-    //    - We're awaiting the streamable value here because we need to intercept and modify the faqs list later.
-    //    - `ProductFaqs` doesn't need to change, as it's already flexible enough to accept a value that's already resolved.
-    //  - Within the callback, simply render `ProductFaqs`, passing the context values as props
+    if (passedProps == null) {
+      // eslint-disable-next-line no-console
+      console.error('No context provided for MakeswiftProductFaqs');
+
+      return <p ref={ref}>There was an error rendering the product FAQs.</p>;
+    }
+
+    const { productId, limit, faqsCollection: streamableFaqsCollection, heading } = passedProps;
+
     return (
-      <div ref={ref}>
-        
-      </div>
+      <Stream fallback={<ProductFaqsSkeleton />} value={streamableFaqsCollection}>
+      {(passedFaqsCollection) => {
+
+        return (
+          <div ref={ref}>
+            <ProductFaqs 
+              faqsCollection={passedFaqsCollection} 
+              heading={heading}
+              limit={limit} 
+              productId={productId} 
+              showLoadMore={true}
+            />
+          </div>
+        );
+
+      }}
+      </Stream>
     );
   },
 );
