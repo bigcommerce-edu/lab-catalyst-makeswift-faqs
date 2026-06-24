@@ -65,3 +65,16 @@ build-config.json
 
 # Verification evidence (see .agents/skills/verify-catalyst)
 /.verification
+
+# lab project
+settings.local.json
+.turbo
+.idea
+.tests
+*graphql.d.ts
+*.graphql
+.history
+.unlighthouse
+.mcp.json
+
+ARTIFACTS/*
