@@ -1,0 +1,10 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  '@vercel/speed-insights': true
+  'esbuild': true
+  'msw': true
+  'protobufjs': true
+  'puppeteer': true
+  'sharp': true
+  'workerd': true
