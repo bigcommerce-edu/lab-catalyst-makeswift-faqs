@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { type CSSProperties, ReactNode } from 'react';
 
 import { Accordion, AccordionItem } from '@/vibes/soul/primitives/accordion';
 
@@ -15,13 +15,13 @@ interface FaqsListProps {
 export function FaqsList({
   faqs,
 }: FaqsListProps) {
-  return faqs.length <= 0 ? '' : (
+  return faqs.length <= 0 ? null : (
     <div className="mx-auto md:w-2/3">
       <Accordion 
         // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         style={{
           '--accordion-light-title-text-hover': 'hsl(var(--info))'
-        } as React.CSSProperties}
+        } as CSSProperties}
         type="multiple"
       >
         {faqs.map(faq => (

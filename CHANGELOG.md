@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.3
+
+_Based on Catalyst (`@bigcommerce/catalyst-makeswift`) 1.16.0_
+
+### Summary
+
+Framework upgrade from Catalyst 1.11.0 to 1.16.0. The Product FAQs lab code was also updated to follow current Catalyst data-fetching and Makeswift embedding patterns, along with a few small fixes.
+
+### Changes
+
+- Upgraded the base framework to `@bigcommerce/catalyst-makeswift@1.16.0`.
+- The product FAQ metafields query now passes the session customer access token and sets `fetchOptions` like the framework's product queries: uncached for logged-in customers, revalidated on the default target for guests. It previously ran uncached and always as a guest. The Load More server action passes the token too.
+- The Makeswift Product FAQs embed now uses the framework's `Component` wrapper (`~/lib/makeswift/component`) instead of fetching the snapshot and rendering `MakeswiftComponent` directly. The wrapper renders through `MakeswiftComponentShim`, which avoids a Next.js remount bug.
+- The Makeswift Product FAQs props context now defaults to `null` and logs an error when it is missing.
+- `LoadMoreFaqs` appends newly loaded FAQs with a functional state update, so it never works from a stale list.
+- `FaqsList` returns `null` instead of an empty string when there are no FAQs.
+- `FaqsList` and `TeamMembers` import `CSSProperties` from `react` instead of relying on the global `React` namespace.
+
 ## 1.1.2
 
 _Based on Catalyst (`@bigcommerce/catalyst-makeswift`) 1.11.0_

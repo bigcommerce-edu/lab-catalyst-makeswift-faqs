@@ -38,7 +38,7 @@ export function LoadMoreFaqs({
       const nextFaqData = await getNextProductFaqs({ productId, locale, limit, after: endCursor });
 
       setEndCursor(nextFaqData.endCursor);
-      setFaqs(faqs.concat(nextFaqData.faqs));
+      setFaqs((prevFaqs) => [...prevFaqs, ...nextFaqData.faqs]);
     } catch (err) {
       const error = err instanceof Error ? err.message : String(err);
       

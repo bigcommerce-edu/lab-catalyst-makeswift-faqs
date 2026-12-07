@@ -1,7 +1,7 @@
 'use client';
 
 import { clsx } from 'clsx';
-import { forwardRef, ReactNode, Ref, useState } from 'react';
+import { type CSSProperties, forwardRef, ReactNode, Ref, useState } from 'react';
 
 interface Member {
   name?: string;
@@ -78,7 +78,7 @@ export const TeamMembers = forwardRef((
             // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             style={{ 
               "--itemsPerRow": `repeat(${itemsPerRow}, minmax(0, 1fr))`,
-            } as React.CSSProperties}
+            } as CSSProperties}
           >
             {members.map((member, index) => (
               <li 
@@ -93,7 +93,7 @@ export const TeamMembers = forwardRef((
                 style={{ 
                   "--highlightColor": highlightColor,
                   "--textColor": thumbnailTextColor,
-                } as React.CSSProperties}
+                } as CSSProperties}
               >
                 <img alt={member.name} className="rounded-full mx-auto max-w-[60%]" src={member.image} />
                 <h3 className="text-sm font-bold">
@@ -125,7 +125,7 @@ export const TeamMembers = forwardRef((
                 // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 style={{
                   "--fadeDuration": `${fadeInDuration}ms`,
-                } as React.CSSProperties}
+                } as CSSProperties}
               >
                 {member.content}
               </div>
