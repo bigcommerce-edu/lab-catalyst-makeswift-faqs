@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { client } from '~/client';
 import { FragmentOf, graphql, VariablesOf } from '~/client/graphql';
+import { revalidate } from '~/client/revalidate-target';
 
 const FaqMetafieldsFragment = graphql(`
   fragment FaqMetafieldsFragment on Product {
@@ -80,7 +81,7 @@ type Variables = Omit<VariablesOf<typeof MetafieldsQuery>, 'namespace'>
   & { locale: string };
 
 const getProductFaqMetafields = cache(
-  async (variables: Variables) => {
+  async (variables: Variables, customerAccessToken?: string) => {
     await new Promise((resolve) => setTimeout(resolve, 5000));
 
     const { locale, ...queryVariables } = variables;
@@ -91,6 +92,8 @@ const getProductFaqMetafields = cache(
         ...queryVariables,
         namespace: `FAQ|${locale}`,
       },
+      customerAccessToken,
+      fetchOptions: customerAccessToken ? { cache: 'no-store' } : { next: { revalidate } },
     });
 
     const product = response.data.site.product;

@@ -1,6 +1,4 @@
-import { MakeswiftComponent } from '@makeswift/runtime/next';
-
-import { getComponentSnapshot } from '~/lib/makeswift/client';
+import { Component } from '~/lib/makeswift/component';
 
 import { type ContextProps, ProductFaqsContextProvider } from './client';
 import { COMPONENT_TYPE } from './register';
@@ -10,15 +8,15 @@ import { COMPONENT_TYPE } from './register';
  * The component doesn't define UI of its own. Its job is to accept the same props as `ProductFaqs`,
  * set those on a React context, and then "embed" the Makeswift-controlled component that will ultimately
  * render the content.
+ *
+ * @returns {JSX.Element} The Makeswift-controlled Product FAQs component, wrapped in a provider for the passed props.
  */
-export async function ProductFaqs({ 
+export function ProductFaqs({ 
   productId,
   limit,
   faqsCollection,
   heading,
 }: ContextProps) {
-  const snapshot = await getComponentSnapshot(`product-faqs-${productId}`);
-
   return (
     <ProductFaqsContextProvider value={{
       productId,
@@ -26,9 +24,9 @@ export async function ProductFaqs({
       faqsCollection,
       heading,
     }}>
-      <MakeswiftComponent
+      <Component
         label="Product FAQs"
-        snapshot={snapshot}
+        snapshotId={`product-faqs-${productId}`}
         type={COMPONENT_TYPE}
       />
     </ProductFaqsContextProvider>

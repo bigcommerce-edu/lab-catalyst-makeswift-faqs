@@ -16,12 +16,7 @@ import { ProductFaqs, ProductFaqsSkeleton } from '../index';
 
 export type ContextProps = ComponentPropsWithoutRef<typeof ProductFaqs>;
 
-const ProductFaqsContext = createContext<ContextProps>({
-  productId: 0,
-  heading: '',
-  limit: 10,
-  faqsCollection: { endCursor: null, faqs: [] },
-});
+const ProductFaqsContext = createContext<ContextProps | null>(null);
 
 export const ProductFaqsContextProvider = (
   { value, children }: PropsWithChildren<{ value: ContextProps }>
@@ -54,7 +49,16 @@ export const MakeswiftProductFaqs = forwardRef(
     }: ProductFaqsProps,
     ref: Ref<HTMLDivElement>,
   ) => {
-    const { productId, limit, faqsCollection: streamableFaqsCollection, heading } = useContext(ProductFaqsContext);
+    const passedProps = useContext(ProductFaqsContext);
+
+    if (passedProps == null) {
+      // eslint-disable-next-line no-console
+      console.error('No context provided for MakeswiftProductFaqs');
+
+      return <p ref={ref}>There was an error rendering the product FAQs.</p>;
+    }
+
+    const { productId, limit, faqsCollection: streamableFaqsCollection, heading } = passedProps;
 
     const formattedFaqs = faqs.map(
       (faq, index) => {
