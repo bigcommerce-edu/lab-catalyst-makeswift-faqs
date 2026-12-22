@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.4
+
+_Based on Catalyst (`@bigcommerce/catalyst-makeswift`) 1.17.1_
+
+### Summary
+
+Framework upgrade from Catalyst 1.16.0 to 1.17.1. No structural changes to the project layout and no changes to lab code — every lab step replayed without conflicts.
+
+### Changes
+
+- Upgraded the base framework from `@bigcommerce/catalyst-makeswift@1.16.0` to `@bigcommerce/catalyst-makeswift@1.17.1`.
+- The new framework version queries GraphQL types that may be missing from a previously generated schema. Run `npm run generate` after updating an existing checkout.
+- No lab dependency versions changed (`react-compare-slider` remains at the latest `4.0.0`).
+- No functional changes to lab code.
+
 ## 1.1.3
 
 _Based on Catalyst (`@bigcommerce/catalyst-makeswift`) 1.16.0_
